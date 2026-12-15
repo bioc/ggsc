@@ -33,7 +33,7 @@ Imports:
   rlang,
   scattermore,
   stats,
-  Seurat,
+  SeuratObject,
   SingleCellExperiment,
   SummarizedExperiment,
   tidydr,
@@ -61,7 +61,7 @@ Suggests:
   scuttle,
   shadowtext,
   sf,
-  SeuratObject,
+  Seurat,
   SpatialExperiment,
   STexampleData,
   testthat (>= 3.0.0),
@@ -83,4 +83,4 @@ LinkingTo:
   RcppParallel
 Remotes:
   YuLab-SMU/SVP
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

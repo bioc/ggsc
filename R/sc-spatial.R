@@ -55,7 +55,7 @@
 ##' @importFrom ggplot2 facet_grid annotation_custom
 ##' @importFrom ggplot2 xlab ylab geom_blank coord_fixed 
 ##' @importFrom ggplot2 scale_color_gradientn
-##' @importFrom Seurat DefaultAssay
+##' @importClassesFrom SeuratObject Seurat
 ##' @export
 ##' @examples
 ##' \dontrun{
@@ -121,7 +121,7 @@ setMethod("sc_spatial", 'Seurat',
                    geom = sc_geom_point, reduction = NULL, dims = NULL,
                    ...) {
     images <- SeuratObject::Images(object = object, 
-                    assay = Seurat::DefaultAssay(object = object)
+                    assay = SeuratObject::DefaultAssay(object = object)
                 )
     img <- object@images[[images]]@image 
     if (!is.null(img)) img <- as.raster(img)
@@ -500,4 +500,9 @@ setMethod('sc_spatial', 'SingleCellExperiment', function(object,
 }
 
 ##' @importFrom yulab.utils get_fun_from_pkg
-SpatialColors <- yulab.utils::get_fun_from_pkg('Seurat', 'SpatialColors')
+## resolved lazily, so that the package can be installed without 'Seurat'
+SpatialColors <- function(n = 100) {
+    rlang::check_installed('Seurat',
+        reason = 'to use the colour ramp of `sc_spatial()` for a Seurat object.')
+    yulab.utils::get_fun_from_pkg('Seurat', 'SpatialColors')(n = n)
+}

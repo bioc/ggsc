@@ -5,3 +5,4 @@ vignettes/*.R
 docs
 README.html
 .reasonix/
+.serena/

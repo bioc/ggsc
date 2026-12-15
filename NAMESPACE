@@ -39,13 +39,13 @@ exportMethods(sc_dot)
 exportMethods(sc_feature)
 exportMethods(sc_spatial)
 exportMethods(sc_violin)
+importClassesFrom(SeuratObject,Seurat)
 importFrom(RColorBrewer,brewer.pal.info)
 importFrom(Rcpp,
   evalCpp,
   sourceCpp
 )
 importFrom(RcppParallel,RcppParallelLibs)
-importFrom(Seurat,DefaultAssay)
 importFrom(SingleCellExperiment,
   int_colData,
   int_metadata,
